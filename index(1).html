@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>《作物栽培学》交互式全景看板</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="viewport" aria-label="作物栽培学交互式全景看板">
+    <div id="dashboard">
+      <svg class="paper-grain" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+        <filter id="paperNoise">
+          <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" seed="12" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+          <feComponentTransfer>
+            <feFuncA type="table" tableValues="0 .055"/>
+          </feComponentTransfer>
+        </filter>
+        <rect width="1920" height="1080" filter="url(#paperNoise)"/>
+      </svg>
+
+      <div class="top-progress" aria-hidden="true"><i id="topProgress"></i></div>
+
+      <header class="masthead">
+        <button class="brand" type="button" data-start="0" aria-label="回到开场">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="20.5"/>
+              <path d="M22 33V14M22 24c-7.2-.3-10.5-4.6-10.5-9.4 6.6.1 10.5 3.7 10.5 9.4Zm0 5.8c7-.2 10.3-4.4 10.3-9.2-6.5.1-10.3 3.6-10.3 9.2Z"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>作物栽培学</strong>
+            <small>CROP CULTIVATION · FIELD ATLAS</small>
+          </span>
+        </button>
+
+        <nav class="chapter-tabs" aria-label="章节导航">
+          <button type="button" data-start="0" data-chapter="1"><i>01</i><span>生命进程</span></button>
+          <button type="button" data-start="12" data-chapter="2"><i>02</i><span>温光反应</span></button>
+          <button type="button" data-start="20" data-chapter="3"><i>03</i><span>源库流</span></button>
+          <button type="button" data-start="28" data-chapter="4"><i>04</i><span>考前冲刺</span></button>
+        </nav>
+
+        <div class="header-meta">
+          <span id="headerChapter">01 / 04 · 生命进程</span>
+          <strong id="headerTime">00:00</strong>
+        </div>
+      </header>
+
+      <main class="scenes">
+        <!-- ============================================================
+             SCENE 01 · 0–12 s 生命进程
+             ============================================================ -->
+        <section class="scene scene-one" data-scene="1" aria-labelledby="titleOne">
+          <div class="scene-heading s1-heading">
+            <div class="eyebrow"><b>01</b><span>生命进程</span><em>LIFE CYCLE</em></div>
+            <h1 id="titleOne">从一株幼苗，<br><span>到一穗金黄</span></h1>
+            <p>水稻全周期横剖面 · 水位 / 根系 / 株高同步推演</p>
+          </div>
+
+          <svg class="scene-svg s1-svg" viewBox="0 0 1920 1080" role="img" aria-label="水稻从幼苗到灌浆成熟的全周期剖面图">
+            <defs>
+              <linearGradient id="sunCore" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#E7BF72"/>
+                <stop offset="1" stop-color="#C8942A"/>
+              </linearGradient>
+              <radialGradient id="sunHalo">
+                <stop offset="0" stop-color="#C8942A" stop-opacity=".28"/>
+                <stop offset=".55" stop-color="#C8942A" stop-opacity=".11"/>
+                <stop offset="1" stop-color="#C8942A" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="soilTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#A78B69" stop-opacity=".38"/>
+                <stop offset="1" stop-color="#826D53" stop-opacity=".24"/>
+              </linearGradient>
+              <linearGradient id="soilPan" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5C6251" stop-opacity=".33"/>
+                <stop offset="1" stop-color="#5C6251" stop-opacity=".18"/>
+              </linearGradient>
+              <linearGradient id="soilDeep" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#A38A6C" stop-opacity=".16"/>
+                <stop offset="1" stop-color="#A38A6C" stop-opacity=".04"/>
+              </linearGradient>
+              <linearGradient id="waterFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2A6F8C" stop-opacity=".25"/>
+                <stop offset="1" stop-color="#2A6F8C" stop-opacity=".12"/>
+              </linearGradient>
+              <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#183A2F"/>
+                <stop offset="1" stop-color="#31594A"/>
+              </linearGradient>
+              <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#31594A"/>
+                <stop offset="1" stop-color="#4A6B5D"/>
+              </linearGradient>
+              <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="22"/>
+              </filter>
+              <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="160%">
+                <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#183A2F" flood-opacity=".12"/>
+              </filter>
+              <clipPath id="soilClip">
+                <rect x="122" y="782" width="1728" height="142" rx="16"/>
+              </clipPath>
+              <clipPath id="waterClip">
+                <rect x="122" y="744" width="1728" height="46"/>
+              </clipPath>
+            </defs>
+
+            <g id="s1World">
+              <!-- 100 cm ruler -->
+              <g class="height-ruler" aria-label="高度标尺 0 到 100 厘米">
+                <line x1="205" y1="354" x2="205" y2="782"/>
+                <g id="rulerTicks"></g>
+              </g>
+              <g class="height-guides">
+                <line x1="229" y1="354" x2="1120" y2="354"/>
+                <line x1="229" y1="461" x2="1120" y2="461"/>
+                <line x1="229" y1="568" x2="1120" y2="568"/>
+                <line x1="229" y1="675" x2="1120" y2="675"/>
+              </g>
+
+              <!-- Sun -->
+              <g id="s1Sun" transform="translate(1612 176)">
+                <circle r="155" fill="url(#sunHalo)"/>
+                <circle r="67" fill="#C8942A" opacity=".11" filter="url(#softGlow)"/>
+                <g id="sunRays" stroke="#C8942A" stroke-width="2" stroke-linecap="round" opacity=".44"></g>
+                <circle r="42" fill="url(#sunCore)" opacity=".92"/>
+                <circle r="32" fill="#E4B95D" opacity=".35"/>
+              </g>
+
+              <!-- Soil profile -->
+              <g clip-path="url(#soilClip)">
+                <rect x="122" y="782" width="1728" height="142" fill="#F0E9DC"/>
+                <rect x="122" y="782" width="1728" height="53" fill="url(#soilTop)"/>
+                <rect x="122" y="835" width="1728" height="15" fill="url(#soilPan)"/>
+                <rect x="122" y="850" width="1728" height="74" fill="url(#soilDeep)"/>
+                <g id="soilTexture"></g>
+              </g>
+              <path d="M122 782H1850" class="soil-surface"/>
+              <line x1="122" y1="843" x2="1850" y2="843" class="plow-line"/>
+
+              <!-- Water -->
+              <g id="waterLayer" clip-path="url(#waterClip)">
+                <path id="waterBody" fill="url(#waterFill)"/>
+                <path id="waterCrest" fill="none" stroke="#2A6F8C" stroke-width="2.4" stroke-linecap="round" opacity=".68"/>
+                <path id="waterCrest2" fill="none" stroke="#2A6F8C" stroke-width="1.5" stroke-linecap="round" opacity=".28"/>
+              </g>
+
+              <g id="cracks" clip-path="url(#soilClip)"></g>
+              <g id="roots"></g>
+              <g id="bubbles"></g>
+              <g id="ricePlant"></g>
+            </g>
+          </svg>
+
+          <aside class="telemetry-card" aria-label="植株实时生理读数">
+            <div class="telemetry-head">
+              <span>植株遥测</span>
+              <small>LIVE TELEMETRY</small>
+            </div>
+            <div class="phase-line">
+              <span class="phase-ordinal" id="s1PhaseNo">01</span>
+              <span class="phase-total">/ 05</span>
+              <i></i>
+              <span class="water-pill" id="s1WaterState">薄水湿润</span>
+            </div>
+            <h2 id="s1PhaseName">幼苗期</h2>
+            <p class="phase-note" id="s1PhaseNote">薄水湿润，初生根系向下建立</p>
+            <div class="telemetry-stats">
+              <div><span>株高</span><strong><b id="s1Height">14</b><small>cm</small></strong></div>
+              <div><span>根系深度</span><strong><b id="s1Depth">9</b><small>cm</small></strong></div>
+              <div><span>发育进度</span><strong><b id="s1Dev">04</b><small>%</small></strong></div>
+            </div>
+            <div class="telemetry-progress">
+              <div><span>全周期发育刻度</span><b id="s1DevText">04%</b></div>
+              <i><em id="s1DevBar"></em></i>
+            </div>
+            <div class="harvest-callout" id="harvestCallout">
+              <span class="callout-kicker" id="calloutKicker">田间要点 · FIELD NOTE</span>
+              <strong id="calloutStrong">薄水湿润 · 足氧促根</strong>
+              <p id="calloutLine">为分蘖建立良好根际环境</p>
+            </div>
+          </aside>
+
+          <div class="stage-rail" aria-label="水稻生长阶段进度">
+            <div class="stage-rail-track"><i id="s1RailFill"></i></div>
+            <div class="stage-rail-thumb" id="s1RailThumb"></div>
+            <div class="stage-node" data-time="0" style="left:0%"><i></i><span>幼苗期</span></div>
+            <div class="stage-node" data-time="2.4" style="left:20%"><i></i><span>分蘖期</span></div>
+            <div class="stage-node" data-time="4.8" style="left:40%"><i></i><span>晒田期</span></div>
+            <div class="stage-node" data-time="7.2" style="left:60%"><i></i><span>拔节长穗期</span></div>
+            <div class="stage-node" data-time="9.4" style="left:78.333%"><i></i><span>灌浆结实期</span></div>
+            <div class="stage-node stage-end" data-time="12" style="left:100%"><i></i><span>成熟</span></div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SCENE 02 · 12–20 s 温光反应
+             ============================================================ -->
+        <section class="scene scene-two" data-scene="2" aria-labelledby="titleTwo">
+          <div class="scene-heading s2-heading">
+            <div class="eyebrow"><b>02</b><span>温光反应</span><em>PHOTOTHERMAL RESPONSE</em></div>
+            <h2 id="titleTwo">同样的品种，<span>换个纬度会怎样？</span></h2>
+            <p>引种不是平移 · 日长、温度与生育期共同改写结果</p>
+          </div>
+
+          <div class="direction-switch" role="tablist" aria-label="引种方向">
+            <span class="switch-glider" id="switchGlider"></span>
+            <button type="button" role="tab" data-direction="A" id="tabNorthSouth">
+              <i>北</i><span>水稻 · 北种南引</span>
+            </button>
+            <button type="button" role="tab" data-direction="B" id="tabSouthNorth">
+              <i>南</i><span>水稻 · 南种北引</span>
+            </button>
+          </div>
+
+          <div class="metric-board" aria-label="五项相对指标">
+            <div class="baseline-label">原产地基准线 <span>RELATIVE BASELINE</span></div>
+            <div class="metric-baseline"></div>
+            <div id="metricRows"></div>
+          </div>
+
+          <aside class="latitude-card" aria-label="引种方向和温光条件示意">
+            <div class="latitude-head">
+              <span>纬度与温光</span>
+              <small id="latDirectionLabel">北 → 南</small>
+            </div>
+            <svg viewBox="0 0 450 310" aria-hidden="true">
+              <defs>
+                <marker id="arrowInk" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M1 1L6 4L1 7" fill="none" stroke="#183A2F" stroke-width="1.8" stroke-linecap="round"/>
+                </marker>
+                <marker id="arrowGold" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M1 1L6 4L1 7" fill="none" stroke="#C8942A" stroke-width="1.8" stroke-linecap="round"/>
+                </marker>
+              </defs>
+              <g class="lat-grid">
+                <path d="M32 75H418M32 145H418M32 215H418"/>
+                <path d="M42 36V265M412 36V265"/>
+              </g>
+              <g class="lat-route lat-route-a">
+                <path d="M90 74C146 78 230 126 334 226" marker-end="url(#arrowInk)"/>
+                <circle cx="90" cy="74" r="9"/>
+                <circle cx="334" cy="226" r="9"/>
+                <g class="mini-sun" transform="translate(314 74)">
+                  <circle r="20"/><g><path d="M0-31V-26M0 26V31M-31 0H-26M26 0H31M-22-22l4 4M18 18l4 4M-22 22l4-4M18-18l4-4"/></g>
+                </g>
+                <text x="63" y="54">北 · 30°N</text>
+                <text x="316" y="270">南 · 22°N</text>
+                <text x="155" y="170">跨纬度引种</text>
+              </g>
+              <g class="lat-route lat-route-b">
+                <path d="M334 226C278 222 194 174 90 74" marker-end="url(#arrowInk)"/>
+                <circle cx="90" cy="74" r="9"/>
+                <circle cx="334" cy="226" r="9"/>
+                <g class="mini-sun" transform="translate(314 74)">
+                  <circle r="20"/><g><path d="M0-31V-26M0 26V31M-31 0H-26M26 0H31M-22-22l4 4M18 18l4 4M-22 22l4-4M18-18l4-4"/></g>
+                </g>
+                <text x="63" y="54">北 · 30°N</text>
+                <text x="316" y="270">南 · 22°N</text>
+                <text x="155" y="170">反向引种</text>
+              </g>
+            </svg>
+            <div class="lat-facts lat-facts-a">
+              <span><i class="gold"></i>日照时长 <b>变短</b></span>
+              <span><i class="alert"></i>环境温度 <b>提高</b></span>
+            </div>
+            <div class="lat-facts lat-facts-b">
+              <span><i class="gold"></i>日照时长 <b>变长</b></span>
+              <span><i class="water"></i>环境温度 <b>降低</b></span>
+            </div>
+          </aside>
+
+          <div class="causal-chain" aria-label="引种因果链">
+            <article class="cause-card">
+              <span class="cause-num">01</span>
+              <strong class="cause-text cause-a">北方品种 → 南方</strong>
+              <strong class="cause-text cause-b">南方品种 → 北方</strong>
+              <em class="cause-tag cause-a">INPUT</em><em class="cause-tag cause-b">INPUT</em>
+            </article>
+            <article class="cause-card">
+              <span class="cause-num">02</span>
+              <strong class="cause-text cause-a">日长变短 + 温度提高</strong>
+              <strong class="cause-text cause-b">日长变长 + 温度降低</strong>
+              <em class="cause-tag cause-a">ENVIRONMENT</em><em class="cause-tag cause-b">ENVIRONMENT</em>
+            </article>
+            <article class="cause-card">
+              <span class="cause-num">03</span>
+              <strong class="cause-text cause-a">生育期缩短</strong>
+              <strong class="cause-text cause-b">生育期延长</strong>
+              <em class="cause-tag cause-a">DEVELOPMENT</em><em class="cause-tag cause-b">DEVELOPMENT</em>
+            </article>
+            <article class="cause-card">
+              <span class="cause-num">04</span>
+              <strong class="cause-text cause-a">生长量减少</strong>
+              <strong class="cause-text cause-b">生长量潜力增加</strong>
+              <em class="cause-tag cause-a">GROWTH</em><em class="cause-tag cause-b">GROWTH</em>
+            </article>
+            <article class="cause-card cause-result">
+              <span class="cause-num">05</span>
+              <strong class="cause-text cause-a">产量趋低</strong>
+              <strong class="cause-text cause-b">迟熟风险上升</strong>
+              <em class="cause-tag cause-a">RESULT</em><em class="cause-tag cause-b">RISK</em>
+            </article>
+          </div>
+
+          <div class="risk-banner" role="status">
+            <span class="risk-icon">!</span>
+            <div class="risk-copy">
+              <strong class="risk-a">低纬短日高温叠加 <i>·</i> 生育期缩短，产量潜力趋低</strong>
+              <strong class="risk-b">生育期延长 <i>·</i> 关注安全齐穗与初霜风险</strong>
+              <small>引种前进行适应性试验 · 保证安全成熟</small>
+            </div>
+          </div>
+
+          <div class="s2-footnote">条形为相对情景示意，不代表具体品种实测值</div>
+        </section>
+
+        <!-- ============================================================
+             SCENE 03 · 20–28 s 源—库—流
+             ============================================================ -->
+        <section class="scene scene-three" data-scene="3" aria-labelledby="titleThree">
+          <div class="scene-heading s3-heading">
+            <div class="eyebrow"><b>03</b><span>产量形成</span><em>SOURCE · SINK · FLOW</em></div>
+            <h2 id="titleThree">一粒稻谷，<span>如何被“搬运”出来？</span></h2>
+            <p>“源—库—流”能量转运沙盘 · 拖动穗数，观察群体补偿</p>
+          </div>
+
+          <svg class="scene-svg s3-svg" viewBox="0 0 1920 1080" role="img" aria-label="源库流能量转运示意图">
+            <defs>
+              <linearGradient id="leafThreeA" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#183A2F"/>
+                <stop offset="1" stop-color="#31594A"/>
+              </linearGradient>
+              <linearGradient id="leafThreeB" x1="1" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#183A2F"/>
+                <stop offset="1" stop-color="#3C6252"/>
+              </linearGradient>
+              <linearGradient id="sinkMembrane" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FFFDF8" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#E5E8D9" stop-opacity=".86"/>
+              </linearGradient>
+              <filter id="goldBloom" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="5" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="sinkGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="14"/>
+              </filter>
+              <clipPath id="stemClip">
+                <path d="M574 792C612 684 553 522 592 362L640 362C606 522 666 684 628 792Z"/>
+              </clipPath>
+            </defs>
+
+            <g id="s3Diagram">
+              <g class="s3-ornaments" aria-hidden="true">
+                <circle cx="617" cy="318" r="152"/>
+                <circle cx="617" cy="318" r="198"/>
+                <path d="M80 790H1090"/>
+              </g>
+
+              <!-- guiding flow curves -->
+              <g class="flow-guides">
+                <path d="M390 398C500 422 574 512 600 588"/>
+                <path d="M864 358C750 390 660 460 614 512"/>
+                <path d="M390 588C480 598 548 628 590 656"/>
+                <path d="M600 657C608 598 592 550 598 492C607 436 610 400 617 372"/>
+              </g>
+
+              <!-- Roots / base -->
+              <g class="s3-ground">
+                <path d="M500 792C570 782 660 782 710 792"/>
+                <path d="M548 792C570 812 574 832 560 850M586 794C592 820 610 844 606 864M628 794C630 816 650 838 662 852M672 792C690 812 702 828 712 842"/>
+              </g>
+
+              <!-- Translucent vascular stem -->
+              <path class="stem-body" d="M574 792C612 684 553 522 592 362L640 362C606 522 666 684 628 792Z"/>
+              <path class="stem-channel" d="M602 792C638 682 579 521 616 366"/>
+              <g clip-path="url(#stemClip)" class="stem-pulses" id="stemPulses"></g>
+
+              <!-- Three source leaves -->
+              <g class="source-leaf leaf-left-upper">
+                <path d="M602 482C535 409 432 337 282 354C405 388 497 459 596 509Z" fill="url(#leafThreeA)"/>
+                <path class="leaf-vein" d="M595 494C499 445 390 385 294 358"/>
+                <path class="leaf-vein faint" d="M541 449C470 428 408 397 354 370"/>
+                <path class="leaf-vein faint" d="M520 477C461 472 420 453 386 432"/>
+              </g>
+              <g class="source-leaf leaf-right-upper">
+                <path d="M614 434C711 354 873 296 1038 312C910 351 762 429 623 461Z" fill="url(#leafThreeB)"/>
+                <path class="leaf-vein" d="M628 451C746 397 894 340 1020 317"/>
+                <path class="leaf-vein faint" d="M697 405C792 380 895 350 968 330"/>
+                <path class="leaf-vein faint" d="M679 431C778 419 851 399 912 375"/>
+              </g>
+              <g class="source-leaf leaf-left-lower">
+                <path d="M590 584C495 559 352 536 214 582C350 607 475 651 580 622Z" fill="url(#leafThreeA)"/>
+                <path class="leaf-vein" d="M573 614C466 594 355 579 235 582"/>
+                <path class="leaf-vein faint" d="M531 612C457 616 394 615 342 607"/>
+                <path class="leaf-vein faint" d="M490 598C430 579 385 567 340 557"/>
+              </g>
+
+              <!-- Sink -->
+              <ellipse id="sinkAura" cx="617" cy="318" rx="150" ry="94" fill="#C8942A" opacity="0"/>
+              <g id="sinkScale" transform="translate(617 318) scale(1) rotate(-7) translate(-617 -318)">
+                <ellipse cx="617" cy="318" rx="121" ry="72" fill="url(#sinkMembrane)" stroke="#183A2F" stroke-width="2.6"/>
+                <ellipse cx="617" cy="318" rx="105" ry="58" fill="none" stroke="#4A6B5D" stroke-width="1.2" stroke-dasharray="4 8" opacity=".45"/>
+                <g id="sinkGrains"></g>
+              </g>
+
+              <!-- Particles -->
+              <g id="particles" filter="url(#goldBloom)"></g>
+
+              <!-- Annotations -->
+              <g class="diagram-tag source-tag">
+                <path d="M214 300C236 313 258 331 284 353"/>
+                <rect x="70" y="244" width="160" height="76" rx="16"/>
+                <circle cx="70" cy="282" r="5"/>
+                <text x="94" y="281" class="tag-main">源</text>
+                <text x="128" y="279" class="tag-en">SOURCE</text>
+                <text x="94" y="303" class="tag-sub">高效叶 · 制造同化物</text>
+              </g>
+              <g class="diagram-tag flow-tag">
+                <path d="M772 592C716 592 665 606 626 620"/>
+                <rect x="772" y="552" width="205" height="76" rx="16"/>
+                <circle cx="772" cy="590" r="5"/>
+                <text x="798" y="589" class="tag-main">流</text>
+                <text x="832" y="587" class="tag-en">PHLOEM</text>
+                <text x="798" y="612" class="tag-sub">维管束 · 定向转运</text>
+              </g>
+              <g class="diagram-tag sink-tag">
+                <path d="M744 315C720 315 698 315 676 315"/>
+                <rect x="744" y="270" width="220" height="76" rx="16"/>
+                <circle cx="744" cy="308" r="5"/>
+                <text x="770" y="307" class="tag-main">库</text>
+                <text x="804" y="305" class="tag-en">SINK</text>
+                <text x="770" y="330" class="tag-sub">穗粒储藏 · 库容充实</text>
+              </g>
+            </g>
+          </svg>
+
+          <aside class="control-panel" aria-label="群体补偿滑块">
+            <div class="control-head">
+              <div>
+                <span>群体自动调节</span>
+                <small>POPULATION COMPENSATION</small>
+              </div>
+              <em><i></i>实时联动</em>
+            </div>
+            <p class="control-intro">穗数继续上行，个体以“少粒、轻粒”作出补偿。</p>
+
+            <div class="slider-row slider-main" data-slider="spikes">
+              <div class="slider-label">
+                <span>单位面积穗数</span>
+                <strong><b id="s3Spikes">205.0</b><small>穗/m²</small></strong>
+              </div>
+              <div class="slider-track interactive-track" id="s3SpikeTrack">
+                <i class="slider-fill" id="s3SpikeFill"></i>
+                <i class="slider-thumb" id="s3SpikeThumb"></i>
+                <span class="drag-cursor" id="s3Cursor"><i></i></span>
+              </div>
+              <div class="track-limits"><span>稀</span><span>密</span></div>
+            </div>
+
+            <div class="slider-row reverse-row">
+              <div class="slider-label">
+                <span>每穗粒数 <em>自动回调</em></span>
+                <strong><b id="s3Grains">146.3</b><small>粒</small></strong>
+              </div>
+              <div class="slider-track">
+                <i class="slider-fill sage" id="s3GrainFill"></i>
+                <i class="slider-thumb sage" id="s3GrainThumb"></i>
+              </div>
+            </div>
+
+            <div class="slider-row reverse-row">
+              <div class="slider-label">
+                <span>千粒重 <em>自动回调</em></span>
+                <strong><b id="s3Weight">25.3</b><small>g</small></strong>
+              </div>
+              <div class="slider-track">
+                <i class="slider-fill water" id="s3WeightFill"></i>
+                <i class="slider-thumb water" id="s3WeightThumb"></i>
+              </div>
+            </div>
+
+            <div class="compensation-card">
+              <div>
+                <span>穗粒数补偿</span>
+                <strong id="s3CompValue">−0.0%</strong>
+              </div>
+              <div class="comp-copy">
+                <b>密度上行 · 边际增产收窄</b>
+                <small>过密需防群体郁闭与倒伏</small>
+              </div>
+            </div>
+          </aside>
+
+          <div class="yield-band">
+            <div class="yield-main">
+              <span>理论产量估算 <small>YIELD MODEL</small></span>
+              <div><strong id="s3Yield">7,585</strong><em>kg/hm²</em></div>
+            </div>
+            <div class="yield-equation">
+              <span>计算关系</span>
+              <strong>穗数/㎡ <i>×</i> 穗粒数 <i>×</i> 千粒重(g) <i>÷</i> 100</strong>
+              <small id="s3ModelNote">教学示例参数 · 非具体品种实测值</small>
+            </div>
+            <div class="yield-change">
+              <span>较初始情景</span>
+              <strong id="s3YieldDelta">+0.0%</strong>
+              <small><i></i>仍接近平台期</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SCENE 04 · 28–34 s 考前冲刺
+             ============================================================ -->
+        <section class="scene scene-four" data-scene="4" aria-labelledby="titleFour">
+          <div class="scene-heading s4-heading">
+            <div class="eyebrow"><b>04</b><span>考前冲刺</span><em>RAPID RECALL</em></div>
+            <h2 id="titleFour">把高频采分点，<span>擦亮再进考场</span></h2>
+            <p>答案遮罩揭示练习 · 先回忆，再验证</p>
+          </div>
+
+          <div class="mastery-meter" aria-label="掌握进度">
+            <div class="mastery-copy">
+              <span>已掌握</span>
+              <strong><b id="masteryCount">00</b><i>/ 06</i></strong>
+            </div>
+            <div class="mastery-track"><i id="masteryBar"></i></div>
+          </div>
+
+          <div class="highfreq-badge"><i></i>红底高频</div>
+
+          <div class="flashcard-grid">
+            <article class="flashcard" data-card="0">
+              <div class="card-top"><span>01</span><em>水肥调控</em></div>
+              <h3>乳熟期有什么特点？</h3>
+              <div class="answer-wrap">
+                <p>约积累 <mark>2/3 粒重</mark>；田间宜<strong>干湿交替，养根保叶</strong>。</p>
+                <div class="frost"><i></i><i></i><span>轻触揭示</span></div>
+                <div class="scan-line"></div>
+              </div>
+              <span class="card-check">✓</span>
+            </article>
+
+            <article class="flashcard" data-card="1">
+              <div class="card-top"><span>02</span><em>田间管理</em></div>
+              <h3>晒田的主要作用？</h3>
+              <div class="answer-wrap">
+                <p><strong>控无效分蘖</strong>，促根系下扎，<mark>改善土壤通气</mark>，增强后期抗倒能力。</p>
+                <div class="frost"><i></i><i></i><span>轻触揭示</span></div>
+                <div class="scan-line"></div>
+              </div>
+              <span class="card-check">✓</span>
+            </article>
+
+            <article class="flashcard" data-card="2">
+              <div class="card-top"><span>03</span><em>引种规律</em></div>
+              <h3>北种南引为何趋低产？</h3>
+              <div class="answer-wrap">
+                <p><mark>日长变短、温度提高</mark> → 生育期缩短 → 生长量减少 → 产量潜力趋低。</p>
+                <div class="frost"><i></i><i></i><span>轻触揭示</span></div>
+                <div class="scan-line"></div>
+              </div>
+              <span class="card-check">✓</span>
+            </article>
+
+            <article class="flashcard" data-card="3">
+              <div class="card-top"><span>04</span><em>产量构成</em></div>
+              <h3>水稻产量三要素？</h3>
+              <div class="answer-wrap">
+                <p><strong>单位面积穗数</strong> × <strong>每穗粒数</strong> × <strong>千粒重</strong>；三者相互制约。</p>
+                <div class="frost"><i></i><i></i><span>轻触揭示</span></div>
+                <div class="scan-line"></div>
+              </div>
+              <span class="card-check">✓</span>
+            </article>
+
+            <article class="flashcard" data-card="4">
+              <div class="card-top"><span>05</span><em>核心理论</em></div>
+              <h3>什么是“源—库—流”？</h3>
+              <div class="answer-wrap">
+                <p><mark>源</mark>：制造/输出同化物；<mark>库</mark>：接纳/贮藏；<mark>流</mark>：维管束运输通道。</p>
+                <div class="frost"><i></i><i></i><span>轻触揭示</span></div>
+                <div class="scan-line"></div>
+              </div>
+              <span class="card-check">✓</span>
+            </article>
+
+            <article class="flashcard" data-card="5">
+              <div class="card-top"><span>06</span><em>逆境防御</em></div>
+              <h3>防倒伏的关键措施？</h3>
+              <div class="answer-wrap">
+                <p><strong>控氮、晒田促根</strong>、合理管水，并选用<mark>抗倒、矮秆品种</mark>。</p>
+                <div class="frost"><i></i><i></i><span>轻触揭示</span></div>
+                <div class="scan-line"></div>
+              </div>
+              <span class="card-check">✓</span>
+            </article>
+          </div>
+
+          <div class="closing-line" id="closingLine">
+            <i></i>
+            <span>先判方向，再记因果，最后回到产量。</span>
+          </div>
+
+          <button class="master-button" id="masterButton" type="button">
+            <span class="master-default"><i></i>标记已掌握</span>
+            <span class="master-done">✓ 已掌握</span>
+          </button>
+        </section>
+      </main>
+
+      <footer class="transport" aria-label="播放控制与时间轴">
+        <button class="play-button" id="playButton" type="button" aria-label="播放">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+        </button>
+        <button class="sound-button" id="soundButton" type="button" aria-label="切换声音">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4H4Zm12.2-2.2a6.5 6.5 0 0 1 0 9.4l-1.4-1.4a4.5 4.5 0 0 0 0-6.6l1.4-1.4Z"/></svg>
+        </button>
+
+        <div class="timeline" id="timeline" role="slider" aria-label="时间轴" aria-valuemin="0" aria-valuemax="34" aria-valuenow="0">
+          <div class="timeline-labels">
+            <button type="button" data-start="0" style="flex:12"><b>01</b><span>生命进程</span><small>00–12</small></button>
+            <button type="button" data-start="12" style="flex:8"><b>02</b><span>温光反应</span><small>12–20</small></button>
+            <button type="button" data-start="20" style="flex:8"><b>03</b><span>源库流</span><small>20–28</small></button>
+            <button type="button" data-start="28" style="flex:6"><b>04</b><span>考前冲刺</span><small>28–34</small></button>
+          </div>
+          <div class="timeline-rail"><i id="timelineFill"></i></div>
+          <span class="timeline-thumb" id="timelineThumb"></span>
+        </div>
+
+        <div class="transport-time"><strong id="currentTime">00:00</strong><span>/ 00:34</span></div>
+        <button class="replay-button" id="replayButton" type="button" aria-label="从头重播">
+          <svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.6 4.7l1.9.6A5 5 0 1 0 12 7H9.5l2.7-2.7L10.8 3 6 7.8l4.8 4.8 1.4-1.4L9.6 8.6H12V5Z"/></svg>
+        </button>
+      </footer>
+
+      <div class="keyboard-hint">SPACE 播放 · ← → 逐秒 · 1–4 跳章</div>
+      <audio id="ambientAudio" src="assets/field_notes_ambient.m4a" preload="auto"></audio>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
